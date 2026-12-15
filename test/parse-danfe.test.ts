@@ -108,6 +108,20 @@ describe('parseDanfeFromString', () => {
     expect(formas?.[1].card).toBeUndefined();
   });
 
+  it('usa rotulos curtos para 18 e 21 e mantem os demais da tabela oficial', () => {
+    const xml = NFCE.replace(
+      /<pag>[\s\S]*?<\/pag>/,
+      `<pag>
+      <detPag><tPag>05</tPag><vPag>1.00</vPag></detPag>
+      <detPag><tPag>18</tPag><vPag>2.00</vPag></detPag>
+      <detPag><tPag>21</tPag><vPag>3.00</vPag></detPag>
+      <detPag><tPag>90</tPag><vPag>0.00</vPag></detPag>
+    </pag>`,
+    );
+    const formas = parseDanfeFromString(xml)?.dados.pgto?.formas?.map((f) => f.cMPDesc);
+    expect(formas).toEqual(['Crédito Loja', 'Transferência', 'Crédito em Loja', 'Sem Pagamento']);
+  });
+
   it('mapeia complemento do endereco do emitente e campos de identificacao', () => {
     const dados = parseDanfeFromString(NFCE)!.dados;
     expect(dados.emit?.enderEmit?.xCpl).toBe('SALA 2');

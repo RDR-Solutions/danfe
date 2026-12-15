@@ -479,7 +479,11 @@ function buildTotalNFe(inf: Raw): Total {
   };
 }
 
-/** Descrição de `tPag` (tabela da NF-e, conforme danfe 3.2.0). */
+/**
+ * Descrição de `tPag` (tabela da NF-e, conforme danfe 3.2.0).
+ * Divergências propositais do upstream (textos curtos para cupom térmico):
+ * `18` = "Transferência" e `21` = "Crédito em Loja".
+ */
 const FORMAS_PAGAMENTO: Record<string, string> = {
   '01': 'Dinheiro',
   '02': 'Cheque',
@@ -494,10 +498,10 @@ const FORMAS_PAGAMENTO: Record<string, string> = {
   '15': 'Boleto Bancário',
   '16': 'Depósito Bancário',
   '17': 'PIX',
-  '18': 'Transferência Bancária, Carteira Digital',
+  '18': 'Transferência',
   '19': 'Cashback, Cartão Fidelidade',
   '20': 'Programas de Pontos',
-  '21': 'Crédito Virtual',
+  '21': 'Crédito em Loja',
   '90': 'Sem Pagamento',
   '99': 'Outros',
 };
