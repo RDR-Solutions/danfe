@@ -18,3 +18,24 @@ export type { Fat } from './fat';
 export type { Cobr } from './cobr';
 export type { DadosDanfe } from './dados-danfe';
 export type { Danfe } from './danfe';
+export type { CardPagamento } from './card-pagamento';
+export type { InfRespTec } from './inf-resp-tec';
+export type { ObsFisco } from './obs-fisco';
+export type {
+  TotalTributoIbsCbs,
+  TotalIbs,
+  TotalMonofasico,
+  TotalIbsCbs,
+} from './total-ibs-cbs';
+export type {
+  Imposto,
+  Icms,
+  Contribuicao,
+  Pis,
+  Cofins,
+  ImpostoSeletivo,
+  ReducaoAliquota,
+  TributoIbsCbs,
+  GrupoIbsCbs,
+  IbsCbs,
+} from './imposto';
