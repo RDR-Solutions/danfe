@@ -1,6 +1,6 @@
 {
   "name": "danfe-parser",
-  "version": "1.0.14",
+  "version": "1.1.0",
   "description": "Parse DANFE XML (NFC-e, NFe) into a normalized Danfe object",
   "upstream": {
     "name": "danfe",
